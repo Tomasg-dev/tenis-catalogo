@@ -8,4 +8,16 @@ export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
 export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Pisa";
 
 // Dominio canónico, usado para sitemap, robots, canonical y OG/JSON-LD.
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
+// Orden: NEXT_PUBLIC_SITE_URL si está definida; si no, el dominio de
+// producción que Vercel expone solo (VERCEL_PROJECT_PRODUCTION_URL, sin
+// "https://"); y en local, localhost. Así la vista previa al compartir un
+// enlace nunca apunta a localhost en producción.
+const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : undefined;
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  vercelProductionUrl ||
+  "http://localhost:3001"
+).replace(/\/+$/, "");
